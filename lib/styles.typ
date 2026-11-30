@@ -60,7 +60,7 @@
     let numbering = if it.numbering != none {
       [~] + context it.counter.display(it.numbering)
     }
-    [*#it.supplement#numbering#it.separator*#it.body]
+    [*#it.supplement#numbering#it.separator*#emph(it.body)]
   }
 
   // Outlines

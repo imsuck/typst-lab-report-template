@@ -5,8 +5,10 @@
 #let flatten-none(items) = items.flatten().filter(x => x != none)
 
 #let flex-caption(short, long) = context {
-  if in-outline.get() { [#short] } else {
-    if (long == []) [#emph(short)] else [#emph(short). #long]
+  if in-outline.get() {
+    short
+  } else {
+    if (long == []) { short } else [#short. #emph(long)]
   }
 }
 
