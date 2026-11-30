@@ -5,6 +5,16 @@
 
 #let config = state("config", (
   lang: "vi",
+  school: (
+    name: [University of Nothing],
+  ),
+  doc: (
+    title: [Document Title],
+    subtitle: [Document Subtitle],
+    description: none,
+    keywords: (),
+    date: datetime.today(),
+  ),
   format: (
     monochrome: false, // unplanned
     cover-style: "simple", // "none|simple|fancy"

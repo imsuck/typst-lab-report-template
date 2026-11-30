@@ -23,7 +23,6 @@
 #let doc = (
   title: "Bài 1: Khảo sát tập lệnh và lập trình GPIO trên vi điều khiển STM32",
   subtitle: "Báo Cáo Thí Nghiệm Vi Xử Lý",
-  date: "01/2021",
 )
 
 #let doc-format = (
@@ -35,8 +34,8 @@
   (
     ..conf,
     lang: "vi", // "en|vi"
-    school: my-school,
-    doc: doc,
+    school: conf.school + my-school,
+    doc: conf.doc + doc,
     format: conf.format + doc-format,
   )
 })
