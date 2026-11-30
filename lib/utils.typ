@@ -5,7 +5,9 @@
 #let flatten-none(items) = items.flatten().filter(x => x != none)
 
 #let flex-caption(short, long) = context {
-  if in-outline.get() { [#short] } else {
+  if in-outline.get() {
+    short
+  } else {
     if (long == []) { short } else [#short. #emph(long)]
   }
 }
@@ -17,11 +19,7 @@
     numbering: if id == none { none } else { dependent-numbering(num-fmt) },
   )
 
-  if id == none {
-    eq
-  } else {
-    [#eq #label(id)]
-  }
+  if id == none { eq } else [#eq #label(id)]
 }
 
 #let eqref(label) = link(label)[(#ref(label, supplement: none))]
