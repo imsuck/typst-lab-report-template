@@ -51,16 +51,13 @@
 
 #{
   // I want the inner content to be in English
-  set text(lang: "en")
+  set text(lang: "en") // this is scoped in here
   bibliography(
     "refs.bib",
     style: "ieee",
-    title: context {
-      i18n(
-        "references-title",
-        lang: conf("lang"),
-      )
-    },
+    title: context i18n(
+      "references-title",
+      lang: conf("lang"),
+    ),
   )
-  context { set text(lang: conf("lang")) }
 }
