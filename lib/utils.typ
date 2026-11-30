@@ -19,11 +19,7 @@
     numbering: if id == none { none } else { dependent-numbering(num-fmt) },
   )
 
-  if id == none {
-    eq
-  } else {
-    [#eq #label(id)]
-  }
+  if id == none { eq } else [#eq #label(id)]
 }
 
 #let eqref(label) = link(label)[(#ref(label, supplement: none))]
