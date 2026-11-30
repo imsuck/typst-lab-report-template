@@ -42,7 +42,7 @@
 
   // Typography
   set text(font: fonts.body, lang: conf("lang"))
-  set par(justify: true, first-line-indent: conf("format").indent)
+  set par(justify: true, first-line-indent: format.indent)
   show raw: set text(font: fonts.code)
   show heading: set text(font: fonts.heading)
   show math.equation: set text(font: fonts.math)
