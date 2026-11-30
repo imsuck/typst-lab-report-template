@@ -4,6 +4,16 @@
 #let cover-page(style: "simple") = {
   set par(justify: false)
   if style == "none" { return }
+
+  let raw-date = conf("doc").at("date", default: none)
+  let formatted-date = if type(raw-date) == datetime {
+    raw-date.display("[month]/[year]")
+  } else if raw-date != none and raw-date != auto {
+    raw-date
+  } else {
+    ""
+  }
+
   if style == "fancy" {
     block(
       inset: 0.6cm,
@@ -41,7 +51,7 @@
         #v(1fr)
 
         #text(weight: "bold", size: 16pt)[
-          #conf("school").location, #conf("doc").date
+          #conf("school").location, #formatted-date
         ]
       ],
     )
@@ -101,7 +111,7 @@
     #v(1fr)
 
     #text(weight: "bold", size: 16pt)[
-      #conf("school").location, #conf("doc").date
+      #conf("school").location, #formatted-date
     ]
   ]
 

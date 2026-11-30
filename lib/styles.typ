@@ -29,6 +29,37 @@
   let fonts = conf("fonts")
   let colors = conf("colors")
   let format = conf("format")
+  let doc = conf("doc")
+  let school = conf("school")
+
+  // Document metadata
+  let doc-authors = if "author" in doc and doc.author != none {
+    doc.author
+  } else if school != none and "group-members" in school {
+    school.group-members.map(m => m.name)
+  } else {
+    ()
+  }
+
+  let doc-date = if "date" in doc and (type(doc.date) == datetime or doc.date == auto or doc.date == none) {
+    doc.date
+  } else {
+    auto
+  }
+
+  set document(
+    title: doc.title,
+    author: doc-authors,
+    description: if doc.at("description", default: none) != none {
+      doc.description
+    } else if "subtitle" in doc and doc.subtitle != none {
+      doc.subtitle
+    } else {
+      none
+    },
+    keywords: doc.at("keywords", default: ()),
+    date: doc-date,
+  )
 
   // Page layout
   set page(
