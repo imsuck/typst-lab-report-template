@@ -1,6 +1,6 @@
 #import "metadata.typ": *
 
-#configure()
+// #configure()
 
 #show: lab-report.with(
   frontmatter: (
@@ -16,16 +16,21 @@
 
         #let pvec(it) = $upright(bold(it))$
 
-        $
-          (partial f)/(partial t) + pvec(v) dot nabla_pvec(x) f + pvec(F)/m dot nabla_pvec(v) f = integral.triple_(RR^3 times RR^3 times SS^2) B(norm(pvec(v) - pvec(v)_*), pvec(omega)) (f' f_*^' - f f_*) dif pvec(omega) dif pvec(v)_* dif pvec(x)
-        $
-
+        #let vbu(it) = $bold(upright(it))$
         #eq(
-          id: "eq:besov-space",
+          id: "eq:cool",
           $
-            norm(f)_(B_(p,q)^S (RR^d)) = (sum_(j=-1)^oo 2^(j s q) norm(cal(F)^(-1) (phi_j (xi) hat(f) (xi)))_(L^p (RR^d))^q)^(1\/q)
+              & (delta S [Phi_(n,S)^h (Phi_(S,S)^h,pi),"traces"(Phi_(S,S)^h,pi),Phi_(S,S)^h,pi])/(delta Phi_(S,S)^h (eta', vbu(k))) \
+            = & integral dif eta' integral_(vbu(k)')
+                #mathindent($ (
+                  & sum_(n=0)^(S-1) cancelto(0, (delta S[Phi_(n,S)^h, "traces", Phi_(S,S)^h, pi])/(delta Phi_(n,S)^h (eta', vbu(k)'))) (delta Phi_(n,S)^h (Phi_(S,S)^h,pi) (eta', vbu(k)'))/(delta Phi_(S,S)^h (eta, vbu(k))) \
+                  + & cancelto(0, (delta S[Phi_(n,S)^h, "traces", Phi_(S,S)^h, pi])/(delta ("traces") (eta', vbu(k)'))) (delta"traces"(Phi_(S,S)^h,pi) (eta', vbu(k)'))/(delta Phi_(S,S)^h (eta, vbu(k)))
+                )
+                + (delta S[Phi_(n,S)^h, "traces", Phi_(S,S)^h, pi])/(delta Phi_(S,S)^h (eta, vbu(k))) $)
           $,
         )
+
+        Equation from #link("https://arxiv.org/abs/2509.08888v2")[arXiv:2509.08888v2].
 
         #pagebreak()
       ],

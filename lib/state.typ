@@ -7,6 +7,12 @@
   lang: "vi",
   school: (
     name: [University of Nothing],
+    faculty: [Faculty of Applied Sciences],
+    location: "TP. HCM",
+    instructor: "TS. Nguyễn Văn Hưởng",
+    class: "L01",
+    group: "04",
+    group-members: (),
   ),
   doc: (
     title: [Document Title],
