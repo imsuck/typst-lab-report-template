@@ -47,12 +47,13 @@
   ),
 )
 
-#include "content/front/index.typ"
+#include "content/front/notes.typ"
+#include "content/front/front-checklists.typ"
 #include "content/1/index.typ"
 #include "content/2/index.typ"
 #include "content/3/index.typ"
 #include "content/4/index.typ"
-#include "content/back/index.typ"
+#include "content/back/appendix.typ"
 
 #{
   // I want the inner content to be in English
