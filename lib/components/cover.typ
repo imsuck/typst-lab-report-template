@@ -5,7 +5,7 @@
   set par(justify: false)
   if style == "none" { return }
 
-  let raw-date = conf("doc").at("date", default: none)
+  let raw-date = conf("doc").date
   let formatted-date = if type(raw-date) == datetime {
     raw-date.display("[month]/[year]")
   } else if raw-date != none and raw-date != auto {

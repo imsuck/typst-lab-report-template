@@ -48,11 +48,11 @@
   }
 
   set document(
-    title: doc.title,
+    title: doc.at("title", default: "Document Title"),
     author: doc-authors,
     description: if doc.at("description", default: none) != none {
       doc.description
-    } else if "subtitle" in doc and doc.subtitle != none {
+    } else if doc.at("subtitle", default: none) != none {
       doc.subtitle
     } else {
       none
