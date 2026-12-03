@@ -48,11 +48,11 @@
   }
 
   set document(
-    title: doc.title,
+    title: doc.at("title", default: "Document Title"),
     author: doc-authors,
     description: if doc.at("description", default: none) != none {
       doc.description
-    } else if "subtitle" in doc and doc.subtitle != none {
+    } else if doc.at("subtitle", default: none) != none {
       doc.subtitle
     } else {
       none
@@ -76,7 +76,7 @@
   let leading-spacing = if conf("lang") == "vi" { 0.65em * 1.3 } else { 0.65em * 1.1 }
   set text(
     font: fonts.body,
-    size: fonts.at("size", default: 13pt),
+    size: fonts.size,
     lang: conf("lang"),
   )
   set par(
@@ -91,7 +91,7 @@
 
   // Headings & chapter-aware numbering
   set heading(numbering: "1.1.1.1")
-  show heading: set text(size: fonts.at("size", default: 13pt))
+  show heading: set text(size: fonts.size)
   show heading.where(level: 1): it => {
     if not appx.get() {
       pagebreak(weak: true)

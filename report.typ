@@ -17,6 +17,7 @@
         #let pvec(it) = $upright(bold(it))$
 
         #let vbu(it) = $bold(upright(it))$
+        #set text(size: 11pt)
         #eq(
           id: "eq:cool",
           $
