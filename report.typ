@@ -41,19 +41,18 @@
     (
       content: {
         set page(numbering: (..) => "")
-        include "content/back/99-grading-sheet.typ"
+        include "content/back/grading-sheet.typ"
       },
     ),
   ),
 )
 
-#include "content/front/00-notes.typ"
-#include "content/front/01-front-checklists.typ"
-#include "content/1/02-preparation.typ"
-#include "content/2/03-inclass-checklists.typ"
-#include "content/3/04-exercise-1.typ"
-#include "content/4/05-exercise-2.typ"
-#include "content/back/98-appendix.typ"
+#include "content/front/index.typ"
+#include "content/1/index.typ"
+#include "content/2/index.typ"
+#include "content/3/index.typ"
+#include "content/4/index.typ"
+#include "content/back/index.typ"
 
 #{
   // I want the inner content to be in English
