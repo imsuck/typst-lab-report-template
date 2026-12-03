@@ -1,6 +1,6 @@
 #import "metadata.typ": *
 
-// #configure()
+#configure()
 
 #show: lab-report.with(
   frontmatter: (
