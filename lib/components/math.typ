@@ -1,3 +1,5 @@
+#import "../utils.typ": test
+
 #let cancelto(
   to,
   body,
@@ -8,7 +10,7 @@
   label-gap: 0.1em,
   label-scale: 0.7,
   block: true,
-  extra-pad: true,
+  pad: none,
 ) = context {
   let body-eq = math.equation(block: block, numbering: none, body)
   let body-size = measure(body-eq)
@@ -30,7 +32,7 @@
   let uy = if dist-pt > 1e-6 { ly.pt() / dist-pt } else { 0.0 }
   let angle = calc.atan2(lx.pt(), ly.pt())
 
-  // Stop arrow tip at label-gap before the label's bounding box
+  // Leave some space between arrow and label
   let gap-abs = label-gap.to-absolute()
   let bx = label-size.width / 2 + gap-abs
   let by = label-size.height / 2 + gap-abs
@@ -41,11 +43,10 @@
   let r-tip = calc.max(0pt, dist - t-edge)
   let len = 2 * r-tip
 
-  // Arrowhead geometry
+  // Arrowhead sizes
   let hl = head-size.to-absolute()
   let hw = hl * 0.35
 
-  // Merge arrow and its head
   let arrow = rotate(
     angle,
     box(width: len, height: 2 * hw, {
@@ -62,21 +63,22 @@
     }),
   )
 
-  let pad = if extra-pad {
+  let (width: wd, height: ht) = body-size
+  let (width: lwd, height: lht) = label-size
+
+  let inset = if test.is-empty(pad) { 0pt } else {
     (
-      top: calc.max(0pt, -ly + label-size.height / 2 - body-size.height / 2),
+      top: if pad.at("top", default: false) { calc.max(0pt, -ly + lht / 2 - ht / 2) } else { 0pt },
+      bottom: if pad.at("bottom", default: false) { calc.max(0pt, r-tip * calc.abs(uy) - ht / 2) } else { 0pt },
+      left: if pad.at("left", default: false) { calc.max(0pt, r-tip * calc.abs(ux) - wd / 2) } else { 0pt },
+      right: if pad.at("right", default: false) { calc.max(0pt, (lx + lwd / 2) - wd / 2) } else { 0pt },
     )
-  } else {
-    0pt
   }
 
-  (
-    h(0em, weak: true)
-      + box(inset: pad, {
-        body-eq
-        place(center + horizon, arrow)
-        place(center + horizon, dx: lx, dy: ly, label)
-      })
-  )
+  box(inset: inset, {
+    body-eq
+    place(center + horizon, arrow)
+    place(center + horizon, dx: lx, dy: ly, label)
+  })
 }
 #let mathindent(it) = block(math.equation(block: true, numbering: none, it))
