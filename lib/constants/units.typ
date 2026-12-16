@@ -1,34 +1,34 @@
 // Units
 // from: https://github.com/illusionaries/typst-template/blob/50e23feec410aa84d97ed42d15ff3f3a5dcfbc29/units.typ
-#let mA = $thin "mA"$
-#let uA = $thin mu"A"$
-#let nA = $thin "nA"$
+#let mA = $space.nobreak.narrow "mA"$
+#let uA = $space.nobreak.narrow mu"A"$
+#let nA = $space.nobreak.narrow "nA"$
 
-#let mV = $thin "mV"$
-#let uV = $thin mu"V"$
-#let nV = $thin "nV"$
+#let mV = $space.nobreak.narrow "mV"$
+#let uV = $space.nobreak.narrow mu"V"$
+#let nV = $space.nobreak.narrow "nV"$
 
-#let mF = $thin "mF"$
-#let uF = $thin mu"F"$
-#let nF = $thin "nF"$
-#let pF = $thin "pF"$
-#let fF = $thin "fF"$
+#let mF = $space.nobreak.narrow "mF"$
+#let uF = $space.nobreak.narrow mu"F"$
+#let nF = $space.nobreak.narrow "nF"$
+#let pF = $space.nobreak.narrow "pF"$
+#let fF = $space.nobreak.narrow "fF"$
 
-#let mm = $thin "mm"$
-#let um = $thin mu"m"$
-#let nm = $thin "nm"$
+#let mm = $space.nobreak.narrow "mm"$
+#let um = $space.nobreak.narrow mu"m"$
+#let nm = $space.nobreak.narrow "nm"$
 
-#let ms = $thin "ms"$
-#let us = $thin mu"s"$
-#let ns = $thin "ns"$
-#let ps = $thin "ps"$
+#let ms = $space.nobreak.narrow "ms"$
+#let us = $space.nobreak.narrow mu"s"$
+#let ns = $space.nobreak.narrow "ns"$
+#let ps = $space.nobreak.narrow "ps"$
 
-#let Hz = $thin "Hz"$
-#let kHz = $thin "kHz"$
-#let MHz = $thin "MHz"$
-#let GHz = $thin "GHz"$
+#let Hz = $space.nobreak.narrow "Hz"$
+#let kHz = $space.nobreak.narrow "kHz"$
+#let MHz = $space.nobreak.narrow "MHz"$
+#let GHz = $space.nobreak.narrow "GHz"$
 
-#let mps = $thin "m" thin "s"^(-1)$
-#let mps2 = $thin "m" thin "s"^(-2)$
-#let kph = $thin "km" thin "h"^(-1)$
+#let mps = $space.nobreak.narrow "m" space.nobreak.narrow "s"^(-1)$
+#let mps2 = $space.nobreak.narrow "m" space.nobreak.narrow "s"^(-2)$
+#let kph = $space.nobreak.narrow "km" space.nobreak.narrow "h"^(-1)$
 
