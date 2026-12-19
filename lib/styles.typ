@@ -76,7 +76,7 @@
   set par(justify: true, first-line-indent: format.indent)
   show raw: set text(font: fonts.code)
   show heading: set text(font: fonts.heading)
-  show math.equation: set text(font: fonts.math)
+  show math.equation: set text(font: fonts.math, weight: "regular")
 
   // Headings & chapter-aware numbering
   set heading(numbering: "1.1.1.1.1")
