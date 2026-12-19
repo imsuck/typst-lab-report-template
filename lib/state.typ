@@ -33,10 +33,10 @@
   ),
   fonts: (
     size: 13pt,
-    body: ("STIX Two Text", "Times New Roman"),
-    heading: ("STIX Two Text", "Times New Roman"),
+    body: ("TeX Gyre Termes", "Times New Roman"),
+    heading: ("TeX Gyre Termes", "Times New Roman"),
     math: "New Computer Modern Math",
-    code: ("Fira Mono",),
+    code: ("New Computer Modern Mono",),
   ),
   // also kinda unplanned
   colors: (
