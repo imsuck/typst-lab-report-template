@@ -74,11 +74,7 @@
 
   // Typography
   let leading-spacing = if conf("lang") == "vi" { 0.65em * 1.3 } else { 0.65em * 1.1 }
-  set text(
-    font: fonts.body,
-    size: fonts.size,
-    lang: conf("lang"),
-  )
+  set text(font: fonts.body, size: fonts.size, lang: conf("lang"))
   set par(
     justify: true,
     first-line-indent: conf("format").indent,
@@ -87,7 +83,7 @@
   )
   show raw: set text(font: fonts.code)
   show heading: set text(font: fonts.heading)
-  show math.equation: set text(font: fonts.math)
+  show math.equation: set text(font: fonts.math, weight: "regular")
 
   // Headings & chapter-aware numbering
   set heading(numbering: "1.1.1.1")
